@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍈 మస్క్‌మెలన్ సాగు గైడ్ v2 | Complete Farming Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --og:#F4720B; --gd:#F9A825; --gn:#2E7D32; --lg:#4CAF50;
+  --cr:#FFF8E7; --br:#5D4037; --dk:#3E2723;
+  --td:#1A1A1A; --tm:#4A4A4A; --wh:#FFFFFF;
+  --sh:0 4px 20px rgba(0,0,0,0.1); --sh2:0 8px 32px rgba(0,0,0,0.18);
+  --r:16px; --rs:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Baloo 2','Noto Sans Telugu',sans-serif;background:linear-gradient(135deg,#FFF8E7,#FFF3E0 50%,#F1F8E9);color:var(--td);min-height:100vh}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#1B5E20,#2E7D32 40%,#388E3C 70%,#F4720B);color:#fff;position:sticky;top:0;z-index:1000;box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,.15)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-emoji{font-size:2.2rem}
+.logo-text h1{font-size:1.3rem;font-weight:800;line-height:1.1}
+.logo-text p{font-size:.68rem;opacity:.85}
+.target{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:40px;padding:5px 14px;font-size:.72rem;text-align:center;backdrop-filter:blur(10px)}
+.target strong{display:block;font-size:.95rem;font-weight:800}
+.tabs-wrap{overflow-x:auto;scrollbar-width:none}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs{display:flex;white-space:nowrap;min-width:max-content}
+.tb{background:transparent;border:none;color:rgba(255,255,255,.7);padding:9px 13px;font-size:.68rem;font-weight:600;cursor:pointer;font-family:inherit;border-bottom:3px solid transparent;transition:all .3s;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px}
+.tb .ti{font-size:1rem}
+.tb:hover{color:#fff;background:rgba(255,255,255,.1)}
+.tb.active{color:var(--gd);border-bottom-color:var(--gd);background:rgba(0,0,0,.2)}
+
+/* MAIN */
+.main{max-width:960px;margin:0 auto;padding:20px 14px}
+.sec{display:none;animation:fs .4s ease}
+.sec.active{display:block}
+@keyframes fs{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEADER */
+.sh{text-align:center;margin-bottom:24px;padding:24px 20px;background:#fff;border-radius:var(--r);box-shadow:var(--sh);border-left:5px solid var(--og)}
+.sh .si{font-size:2.8rem;margin-bottom:6px;display:block}
+.sh h2{font-size:1.5rem;font-weight:800;color:var(--gn)}
+.sh p{font-size:.85rem;color:var(--tm);margin-top:5px}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:18px;margin-bottom:14px;border-top:4px solid var(--og);transition:box-shadow .2s}
+.card:hover{box-shadow:var(--sh2)}
+.card.gn{border-top-color:var(--gn)}.card.gd{border-top-color:var(--gd)}.card.br{border-top-color:var(--br)}.card.rd{border-top-color:#D32F2F}.card.bl{border-top-color:#1565C0}.card.pp{border-top-color:#6A1B9A}
+.ct{font-size:1rem;font-weight:800;color:var(--gn);margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.ct .ci{font-size:1.2rem}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:1fr}.hdr-top{flex-direction:column;gap:8px;text-align:center}}
+
+/* INFO ROWS */
+.ir{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #F0F0F0;font-size:.85rem}
+.ir:last-child{border-bottom:none}
+.il{color:var(--tm);font-weight:500}
+.iv{font-weight:700;color:var(--gn);text-align:right;max-width:58%}
+
+/* ALERTS */
+.al{border-radius:var(--rs);padding:12px 14px;margin:10px 0;font-size:.82rem;font-weight:500;display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.ali{font-size:1.1rem;flex-shrink:0}
+.al.warn{background:#FFF8E1;border-left:4px solid #FFA000;color:#6D4C00}
+.al.danger{background:#FFEBEE;border-left:4px solid #C62828;color:#7F0000}
+.al.ok{background:#E8F5E9;border-left:4px solid #2E7D32;color:#1B5E20}
+.al.info{background:#E3F2FD;border-left:4px solid #1565C0;color:#0D47A1}
+
+/* TABLE */
+.tw{overflow-x:auto;border-radius:var(--rs)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{background:linear-gradient(135deg,var(--gn),var(--lg));color:#fff;padding:10px 11px;text-align:left;font-weight:700;font-size:.75rem}
+td{padding:9px 11px;border-bottom:1px solid #F0F0F0;color:var(--tm)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FFF8E7}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.68rem;font-weight:700}
+.tgn{background:#E8F5E9;color:#2E7D32}.tog{background:#FFF3E0;color:#E65100}.trd{background:#FFEBEE;color:#C62828}.tbl{background:#E3F2FD;color:#1565C0}.tpp{background:#F3E5F5;color:#6A1B9A}
+
+/* STEP CARDS */
+.sc{background:#fff;border-radius:var(--rs);padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 12px rgba(0,0,0,.08);border-left:4px solid var(--og)}
+.sn{background:linear-gradient(135deg,var(--og),var(--gd));color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.sc-body h4{font-size:.9rem;font-weight:700;margin-bottom:4px;color:var(--td)}
+.sc-body p{font-size:.8rem;color:var(--tm);line-height:1.5}
+
+/* PEST CARDS */
+.pc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:14px}
+.ph{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:linear-gradient(135deg,#FFF3E0,#FFF8E7);border-bottom:1px solid #F0E0C0;user-select:none}
+.ph h3{font-size:.95rem;font-weight:800;color:var(--td)}
+.sev{font-size:.68rem;padding:3px 10px;border-radius:20px;font-weight:700}
+.sh-hi{background:#FFEBEE;color:#C62828}.sh-md{background:#FFF8E1;color:#F57F17}.sh-lo{background:#E8F5E9;color:#2E7D32}
+.pb{padding:14px 16px;display:none}
+.pb.open{display:block;animation:fs .3s ease}
+.pt{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--og);margin-bottom:5px;margin-top:10px}
+.pb p,.pb li{font-size:.82rem;color:var(--tm);line-height:1.5}
+.pb ul{padding-left:16px}
+.pb li{margin-bottom:3px}
+.cb{background:none;border:none;font-size:1.1rem;cursor:pointer;color:var(--tm);padding:0 3px;transition:transform .3s}
+.cb.rot{transform:rotate(180deg)}
+
+/* PHOTO GALLERY */
+.photo-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.photo-card{border-radius:var(--rs);overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff}
+.photo-card img{width:100%;height:140px;object-fit:cover;display:block}
+.photo-label{padding:7px 9px;font-size:.72rem;font-weight:700;color:var(--tm);text-align:center;background:#F9F9F9}
+.photo-card.fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#F5F5F5,#EEEEEE);min-height:160px}
+.fallback-icon{font-size:3rem;margin-bottom:8px}
+.fallback-text{font-size:.75rem;color:var(--tm);text-align:center;padding:0 8px}
+@media(max-width:600px){.photo-row{grid-template-columns:1fr 1fr}}
+
+/* DEFICIENCY CARDS */
+.dc{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:12px;border-left:5px solid var(--gn)}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.dn{font-size:1rem;font-weight:800;color:var(--td)}
+.de{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:700;background:#E8F5E9;color:#2E7D32}
+.dsa{background:#FFF8E7;border-radius:var(--rs);padding:10px;margin-bottom:8px}
+.dst{font-size:.7rem;font-weight:700;color:var(--og);margin-bottom:5px;text-transform:uppercase}
+.dsb,.dfx{font-size:.8rem;color:var(--tm);line-height:1.5}
+.dfx strong{color:var(--gn)}
+
+/* WEEK BLOCKS */
+.wb{background:#fff;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.wh{background:linear-gradient(135deg,var(--gn),var(--lg));color:#fff;padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
+.wh h3{font-size:.9rem;font-weight:800}
+.wh span{font-size:.72rem;opacity:.85}
+.wt{padding:12px 16px}
+.wk{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #F5F5F5;font-size:.8rem;color:var(--tm)}
+.wk:last-child{border-bottom:none}
+.dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.dg{background:var(--lg)}.do{background:var(--og)}.dr{background:#D32F2F}.db{background:#1565C0}.dp{background:#6A1B9A}.dw{background:var(--gd)}
+
+/* FERT PHASES */
+.fp{background:#fff;border-radius:var(--r);box-shadow:var(--sh);margin-bottom:14px;overflow:hidden}
+.fph{padding:11px 16px;color:#fff;font-weight:800;font-size:.9rem}
+.pv{background:linear-gradient(135deg,#1B5E20,#2E7D32)}.pf{background:linear-gradient(135deg,#E65100,#F4720B)}.pfs{background:linear-gradient(135deg,#F57F17,#F9A825)}.pr{background:linear-gradient(135deg,#880E4F,#C2185B)}
+.fpb{padding:14px 16px}
+
+/* GOAL BANNER */
+.gb{background:linear-gradient(135deg,#1B5E20,#2E7D32,#388E3C);color:#fff;border-radius:var(--r);padding:20px 22px;text-align:center;margin-bottom:22px;box-shadow:0 6px 24px rgba(46,125,50,.35)}
+.gb h2{font-size:1.2rem;font-weight:800;margin-bottom:7px}
+.gb p{opacity:.9;font-size:.85rem}
+.gn2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.gnu{background:rgba(255,255,255,.15);border-radius:10px;padding:10px;backdrop-filter:blur(5px)}
+.gnu strong{display:block;font-size:1.3rem;font-weight:800;color:var(--gd)}
+.gnu span{font-size:.68rem;opacity:.85}
+
+/* HIGHLIGHT BOX */
+.hb{background:linear-gradient(135deg,#FFF8E7,#FFF3E0);border:2px solid var(--gd);border-radius:var(--rs);padding:12px 14px;margin:10px 0}
+.hb h4{font-size:.88rem;font-weight:800;color:var(--og);margin-bottom:7px}
+.hb p{font-size:.8rem;color:var(--tm);line-height:1.5}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#F5F5F5;border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:600;color:var(--tm)}
+.cgn{background:#E8F5E9;color:#2E7D32}.cog{background:#FFF3E0;color:#E65100}.crd{background:#FFEBEE;color:#C62828}
+
+/* FOOTER */
+.footer{background:var(--dk);color:rgba(255,255,255,.6);text-align:center;padding:18px;font-size:.72rem;margin-top:36px}
+.footer strong{color:rgba(255,255,255,.85)}
+
+/* IMAGE ERROR HANDLER */
+img.has-error{display:none}
+.img-wrap{position:relative;background:#F5F5F5;border-radius:var(--rs) var(--rs) 0 0;overflow:hidden;height:140px;display:flex;align-items:center;justify-content:center}
+.img-wrap img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0}
+.img-fallback{text-align:center;z-index:1;padding:10px}
+.img-fallback span{font-size:2.5rem;display:block}
+.img-fallback p{font-size:.68rem;color:#757575;margin-top:4px}
+
+/* NEW SECTION STYLES */
+.companion-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.companion-card{background:#fff;border-radius:var(--rs);padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);border-top:3px solid var(--lg)}
+.companion-card h4{font-size:.88rem;font-weight:800;color:var(--gn);margin-bottom:6px}
+.companion-card p{font-size:.78rem;color:var(--tm);line-height:1.5}
+.pgr-card{background:linear-gradient(135deg,#F3E5F5,#EDE7F6);border-radius:var(--rs);padding:14px;margin-bottom:10px;border-left:4px solid #7B1FA2}
+.pgr-card h4{font-size:.9rem;font-weight:800;color:#4A148C;margin-bottom:6px}
+.pgr-card p{font-size:.8rem;color:#4A148C;line-height:1.5}
+.weather-card{border-radius:var(--rs);padding:14px;margin-bottom:10px}
+.wc-heat{background:linear-gradient(135deg,#FFF3E0,#FFE0B2);border-left:4px solid #E65100}
+.wc-rain{background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border-left:4px solid #1565C0}
+.wc-cold{background:linear-gradient(135deg,#E8EAF6,#C5CAE9);border-left:4px solid #3949AB}
+.wc-flood{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-left:4px solid #2E7D32}
+.weather-card h4{font-size:.9rem;font-weight:800;margin-bottom:7px}
+.weather-card ul{padding-left:16px}
+.weather-card li{font-size:.8rem;line-height:1.55;margin-bottom:3px}
+.graft-step{display:flex;gap:12px;align-items:flex-start;padding:12px;background:linear-gradient(135deg,#F9FBE7,#F0F4C3);border-radius:var(--rs);margin-bottom:8px;border-left:3px solid #827717}
+.graft-num{background:#827717;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.graft-body h4{font-size:.88rem;font-weight:800;margin-bottom:4px;color:#33691E}
+.graft-body p{font-size:.78rem;color:#558B2F;line-height:1.5}
+.rotation-table td:first-child{font-weight:700;color:var(--gn)}
+.bee-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.bee-card{background:linear-gradient(135deg,#FFF9C4,#FFF59D);border-radius:var(--rs);padding:12px;border-left:3px solid #F9A825}
+.bee-card h4{font-size:.85rem;font-weight:800;color:#F57F17;margin-bottom:5px}
+.bee-card p{font-size:.77rem;color:#795548;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="logo">
+      <span class="logo-emoji">🍈</span>
+      <div class="logo-text">
+        <h1>మస్క్‌మెలన్ సాగు గైడ్ v2</h1>
+        <p>Complete Farming Guide with Photos | దుండగ నుండి పంట వరకు</p>
+      </div>
+    </div>
+    <div class="target"><strong>🎯 లక్ష్యం</strong>3–4 పండ్లు × 1.5–2 కిలో</div>
+  </div>
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tb active" onclick="showSec('s0')"><span class="ti">🏠</span>Overview</button>
+      <button class="tb" onclick="showSec('s1')"><span class="ti">🌱</span>నేల&విత్తనం</button>
+      <button class="tb" onclick="showSec('s2')"><span class="ti">🚜</span>భూమి</button>
+      <button class="tb" onclick="showSec('s3')"><span class="ti">📅</span>కార్యక్రమం</button>
+      <button class="tb" onclick="showSec('s4')"><span class="ti">💧</span>నీరు&ఎరువు</button>
+      <button class="tb" onclick="showSec('s5')"><span class="ti">🌿</span>పెంపకం</button>
+      <button class="tb" onclick="showSec('s6')"><span class="ti">🐛</span>పురుగులు</button>
+      <button class="tb" onclick="showSec('s7')"><span class="ti">🍄</span>వ్యాధులు</button>
+      <button class="tb" onclick="showSec('s8')"><span class="ti">🌾</span>కలుపు</button>
+      <button class="tb" onclick="showSec('s9')"><span class="ti">🔬</span>లోపాలు</button>
+      <button class="tb" onclick="showSec('s10')"><span class="ti">🏆</span>కోత</button>
+      <button class="tb" onclick="showSec('s11')"><span class="ti">🪴</span>Companion</button>
+      <button class="tb" onclick="showSec('s12')"><span class="ti">💊</span>PGR</button>
+      <button class="tb" onclick="showSec('s13')"><span class="ti">🌤️</span>వాతావరణం</button>
+      <button class="tb" onclick="showSec('s14')"><span class="ti">✂️</span>Grafting</button>
+      <button class="tb" onclick="showSec('s15')"><span class="ti">🐝</span>పరాగం</button>
+      <button class="tb" onclick="showSec('s16')"><span class="ti">🔄</span>పంట మార్పు</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- S0: OVERVIEW -->
+<section class="sec active" id="s0">
+  <div class="gb">
+    <h2>🎯 మీ లక్ష్యం — Your Target</h2>
+    <p>ప్రతి మొక్కకు 3–4 పండ్లు • ప్రతి పండు 1.5–2.0 కిలో • 90–110 రోజులు</p>
+    <div class="gn2">
+      <div class="gnu"><strong>90–110</strong><span>రోజులు విత్తనం→కోత</span></div>
+      <div class="gnu"><strong>18–24 T</strong><span>లక్ష్య దిగుబడి/ఎకరా</span></div>
+      <div class="gnu"><strong>pH 6–7.5</strong><span>సరైన నేల pH</span></div>
+    </div>
+  </div>
+
+  <div class="sh">
+    <span class="si">🍈</span>
+    <h2>మస్క్‌మెలన్ పంట — దృశ్యరూపం</h2>
+    <p>Real field photos — Cucumis melo L.</p>
+  </div>
+
+  <!-- REAL MUSKMELON FIELD PHOTOS -->
+  <div class="card gn">
+    <div class="ct"><span class="ci">📸</span>మస్క్‌మెలన్ పొలం దృశ్యాలు — Field Photos</div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Cucumis_melo_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg/320px-Cucumis_melo_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg" alt="Muskmelon plant" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🍈</span><p>Cucumis melo plant</p></div>
+        </div>
+        <div class="photo-label">🍈 మస్క్‌మెలన్ మొక్క</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Cantaloupes.jpg/320px-Cantaloupes.jpg" alt="Muskmelon fruits" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🍈</span><p>Muskmelon fruits</p></div>
+        </div>
+        <div class="photo-label">🏆 పండిన పండ్లు</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Cucumis_melo_fruit.jpg/320px-Cucumis_melo_fruit.jpg" alt="Muskmelon cross section" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🔪</span><p>పండు లోపల</p></div>
+        </div>
+        <div class="photo-label">🔪 పండు లోపలి భాగం</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HARVEST MATURITY PHOTOS -->
+  <div class="card gd">
+    <div class="ct"><span class="ci">🏆</span>పండు పక్వం సంకేతాలు — Harvest Maturity Photos</div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Muskmelon_Bloom.jpg/320px-Muskmelon_Bloom.jpg" alt="Muskmelon flower" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🌸</span><p>పూత దశ</p></div>
+        </div>
+        <div class="photo-label">🌸 పూత దశ (Flowering)</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/CucumisMeloSubspeciesAgrestisVarietyConomon.jpg/320px-CucumisMeloSubspeciesAgrestisVarietyConomon.jpg" alt="Muskmelon netting" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🕸️</span><p>Netting దశ</p></div>
+        </div>
+        <div class="photo-label">🕸️ Netting Stage</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Muskmelon_ripe.jpg/320px-Muskmelon_ripe.jpg" alt="Ripe muskmelon" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>✅</span><p>పండిన పండు</p></div>
+        </div>
+        <div class="photo-label">✅ పూర్తి పక్వం</div>
+      </div>
+    </div>
+    <div class="hb">
+      <h4>📋 పక్వం గుర్తింపు — Quick Check:</h4>
+      <p>✓ పండు రంగు పచ్చ→పసుపు మారుతుంది | ✓ ముక్కు చివర తీపి వాసన | ✓ తొడిమ వద్ద crack (Half-slip) | ✓ Netting పూర్తవుతుంది | ✓ Tendril ఎండుతుంది | ✓ Blossom end మెత్తబడుతుంది</p>
+    </div>
+  </div>
+
+  <!-- PINCHING TECHNIQUE PHOTOS -->
+  <div class="card">
+    <div class="ct"><span class="ci">✂️</span>పించింగ్ విధానం — Pinching Technique</div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9)">
+          <div class="img-fallback" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%"><span style="font-size:2.5rem">🌿</span><p style="font-size:.68rem;color:#388E3C;text-align:center;padding:0 10px">Main Vine<br>8వ node వరకు పెరగండి</p></div>
+        </div>
+        <div class="photo-label">Step 1: Main vine పెరుగుదల</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2)">
+          <div class="img-fallback" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%"><span style="font-size:2.5rem">✂️</span><p style="font-size:.68rem;color:#E65100;text-align:center;padding:0 10px">Node 8–10 వద్ద<br>Main vine కత్తిరించండి</p></div>
+        </div>
+        <div class="photo-label">Step 2: Main vine పించ్</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7)">
+          <div class="img-fallback" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%"><span style="font-size:2.5rem">🍈</span><p style="font-size:.68rem;color:#7B1FA2;text-align:center;padding:0 10px">Side vines నుండి<br>3–4 పండ్లు ఉంచండి</p></div>
+        </div>
+        <div class="photo-label">Step 3: Fruit selection</div>
+      </div>
+    </div>
+    <div class="al warn"><span class="ali">⚠️</span><span><strong>పించింగ్ ఎందుకు:</strong> Main vine పించ్ చేస్తే 2–3 side vines వస్తాయి. Side vines పై female flowers ఎక్కువ వస్తాయి — పండ్లు ఎక్కువ, పెద్దవి అవుతాయి!</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">🌟</span>AP లో సిఫారసు రకాలు</div>
+    <div class="tw"><table>
+      <tr><th>రకం</th><th>పేరు</th><th>బరువు</th><th>రోజులు</th><th>ప్రత్యేకత</th></tr>
+      <tr><td>హైబ్రిడ్</td><td>Arka Rajhans</td><td>1.5–2.5 కిలో</td><td>80–90</td><td><span class="tag tgn">మంచి దిగుబడి</span></td></tr>
+      <tr><td>హైబ్రిడ్</td><td>Pusa Sharbati</td><td>1.5–2.0 కిలో</td><td>90–100</td><td><span class="tag tog">తీపి</span></td></tr>
+      <tr><td>హైబ్రిడ్</td><td>MH-10/MH-27</td><td>1.2–1.8 కిలో</td><td>75–85</td><td><span class="tag tbl">అర్లీ</span></td></tr>
+      <tr><td>OP</td><td>Durgapura Madhu</td><td>1.0–1.5 కిలో</td><td>90–110</td><td><span class="tag tpp">తక్కువ ఖర్చు</span></td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- S1: నేల & విత్తనం -->
+<section class="sec" id="s1">
+  <div class="sh"><span class="si">🌱</span><h2>నేల శాస్త్రం & విత్తన తయారీ</h2><p>Soil Science & Seed Preparation</p></div>
+  <div class="card gn">
+    <div class="ct"><span class="ci">🧪</span>నేల అవసరాలు</div>
+    <div class="ir"><span class="il">నేల రకం</span><span class="iv">Sandy Loam / Loamy</span></div>
+    <div class="ir"><span class="il">pH స్థాయి</span><span class="iv">6.0 – 7.5</span></div>
+    <div class="ir"><span class="il">Organic Matter</span><span class="iv">కనీసం 1.5%</span></div>
+    <div class="ir"><span class="il">నీరు పోయే సామర్థ్యం</span><span class="iv">తప్పకుండా ఉండాలి</span></div>
+    <div class="ir"><span class="il">లవణీయత EC</span><span class="iv">< 2 dS/m</span></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="ci">🌿</span>విత్తన శుద్ధి — Seed Treatment</div>
+    <div class="sc"><div class="sn">1</div><div class="sc-body"><h4>నానబెట్టడం</h4><p>12–24 గంటలు నీళ్ళలో నానబెట్టండి — వేగంగా మొలకేస్తుంది</p></div></div>
+    <div class="sc"><div class="sn">2</div><div class="sc-body"><h4>Fungicide Treatment</h4><p>Trichoderma viride @ 1.25 గ్రా/లి లేదా Metalaxyl+Mancozeb @ 1–1.5 గ్రా/లి — 30 నిమిషాలు</p></div></div>
+    <div class="sc"><div class="sn">3</div><div class="sc-body"><h4>Bio-fertilizer Coating</h4><p>Azospirillum @ 10 ml + చల్లని బెల్లం పాకం — N స్థిరీకరణకు</p></div></div>
+    <div class="sc"><div class="sn">4</div><div class="sc-body"><h4>నీడలో ఆరబెట్టడం</h4><p>30–45 నిమిషాలు — నేరుగా ఎండలో వేయకండి!</p></div></div>
+  </div>
+  <div class="card bl">
+    <div class="ct"><span class="ci">📏</span>విత్తన దూరం & పరిమాణాలు</div>
+    <div class="ir"><span class="il">Row to Row</span><span class="iv">2.0 మీటర్లు</span></div>
+    <div class="ir"><span class="il">Plant to Plant</span><span class="iv">0.5 మీటర్లు</span></div>
+    <div class="ir"><span class="il">విత్తన లోతు</span><span class="iv">1 – 1.5 cm</span></div>
+    <div class="ir"><span class="il">హైబ్రిడ్ విత్తనం</span><span class="iv">500–800 గ్రా/హెక్టారు</span></div>
+    <div class="ir"><span class="il">మొక్కలు/ఎకరా</span><span class="iv">~4,000 మొక్కలు</span></div>
+  </div>
+</section>
+
+<!-- S2: భూమి తయారీ -->
+<section class="sec" id="s2">
+  <div class="sh"><span class="si">🚜</span><h2>భూమి తయారీ & బేసల్ ఎరువులు</h2><p>Land Preparation & Basal Fertilization</p></div>
+  <div class="card">
+    <div class="ct"><span class="ci">🚜</span>దుక్కి విధానం</div>
+    <div class="sc"><div class="sn">1</div><div class="sc-body"><h4>Deep Ploughing (25–30 cm)</h4><p>పాత వేర్లు, రాళ్ళు తొలగించండి. నేల గాలి సంచారానికి, నీరు పోవడానికి సహాయం.</p></div></div>
+    <div class="sc"><div class="sn">2</div><div class="sc-body"><h4>Cross Ploughing</h4><p>మొదటి దుక్కికి లంబంగా మళ్ళీ దుక్కి — మట్టి పూర్తిగా పగులుతుంది.</p></div></div>
+    <div class="sc"><div class="sn">3</div><div class="sc-body"><h4>FYM + Neem Cake వేయడం</h4><p>8–10 టన్నులు FYM + 40 కిలో Neem Cake/ఎకరా. చివరి దుక్కి ముందు వేసి కలపండి.</p></div></div>
+    <div class="sc"><div class="sn">4</div><div class="sc-body"><h4>Bio-agents వేయడం</h4><p>Trichoderma viride @ 1 కిలో + Azospirillum @ 2 కిలో/హెక్టారు — FYM తో కలిపి వేయండి.</p></div></div>
+    <div class="sc"><div class="sn">5</div><div class="sc-body"><h4>Raised Beds + Drip + Mulching</h4><p>15–20 cm ఎత్తు beds. Silver-Black Polyethylene mulch — కలుపు నివారణ + నేల తేమ.</p></div></div>
+  </div>
+  <div class="card gd">
+    <div class="ct"><span class="ci">⚗️</span>బేసల్ ఎరువులు — విత్తే రోజు</div>
+    <div class="tw"><table>
+      <tr><th>ఎరువు</th><th>పరిమాణం/ఎకరా</th><th>కారణం</th></tr>
+      <tr><td>FYM (పూర్తి కుళ్ళిన)</td><td>8–10 టన్నులు</td><td>Organic matter</td></tr>
+      <tr><td>DAP</td><td>50 కిలో</td><td>P + N బేస్</td></tr>
+      <tr><td>MOP</td><td>25 కిలో</td><td>K బేస్</td></tr>
+      <tr><td>Zinc Sulphate 21%</td><td>5 కిలో</td><td>Zn లోపం నివారణ</td></tr>
+      <tr><td>Magnesium Sulphate</td><td>25 కిలో</td><td>Mg + S</td></tr>
+      <tr><td>Neem Cake</td><td>40 కిలో</td><td>Nematode నివారణ</td></tr>
+      <tr><td>Forate 2 కిలో</td><td>2 కిలో</td><td>Soil insects</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- S3: వారపు కార్యక్రమం -->
+<section class="sec" id="s3">
+  <div class="sh"><span class="si">📅</span><h2>వారపు కార్యక్రమం</h2><p>Day-by-Day Activity Calendar</p></div>
+  <div class="wb">
+    <div class="wh"><h3>🌱 Week 1 (Day 1–7) — విత్తనం</h3><span>Sowing</span></div>
+    <div class="wt">
+      <div class="wk"><span class="dot do"></span><span><strong>Day 1:</strong> Mulching పరిచి రంధ్రాలు చేయండి. విత్తనాలు నానబెట్టండి.</span></div>
+      <div class="wk"><span class="dot dg"></span><span><strong>Day 2:</strong> విత్తన శుద్ధి చేసి, 1–1.5 cm లోతు విత్తండి.</span></div>
+      <div class="wk"><span class="dot db"></span><span><strong>Day 3–5:</strong> తేలికగా నీళ్ళు. నేరుగా flood irrigation వేయకండి.</span></div>
+      <div class="wk"><span class="dot dg"></span><span><strong>Day 5–7:</strong> అంకురోత్పత్తి మొదలు. బలహీన మొక్కలు గుర్తించండి.</span></div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="wh" style="background:linear-gradient(135deg,#2E7D32,#4CAF50)"><h3>🌿 Week 2–3 (Day 8–21) — Vegetative</h3><span>శాఖీయ వృద్ధి</span></div>
+    <div class="wt">
+      <div class="wk"><span class="dot dg"></span><span><strong>Day 8–10:</strong> నీళ్ళు 5–7 రోజులకు ఒకసారి. Root establishment జరుగుతోంది.</span></div>
+      <div class="wk"><span class="dot db"></span><span><strong>Day 14:</strong> ప్రతి గుంటలో 2–3 మొక్కలే ఉంచండి, మిగిలినవి తొలగించండి.</span></div>
+      <div class="wk"><span class="dot dp"></span><span><strong>Day 15:</strong> మొదటి Fertigation — 12:61:00 @ 3 కిలో/ఎకరా.</span></div>
+      <div class="wk"><span class="dot dr"></span><span><strong>Day 15–20:</strong> Red Pumpkin Beetle survey. మొక్క మొదలు చెక్ చేయండి.</span></div>
+      <div class="wk"><span class="dot dg"></span><span><strong>Day 21:</strong> Urea top dressing @ 20 కిలో + మట్టి చేయండి.</span></div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="wh" style="background:linear-gradient(135deg,#E65100,#F4720B)"><h3>🌺 Week 4–5 (Day 22–35) — పించింగ్</h3><span>Pinching Critical Stage</span></div>
+    <div class="wt">
+      <div class="wk"><span class="dot do"></span><span><strong>Day 22–25:</strong> తీగలు పాకడం మొదలు. దిశ నిర్దేశించండి.</span></div>
+      <div class="wk"><span class="dot dr"></span><span><strong>Day 25 — అత్యంత ముఖ్యం!:</strong> 8–10వ Node వద్ద Main vine పించ్ చేయండి. 7వ node వరకు side shoots తొలగించండి.</span></div>
+      <div class="wk"><span class="dot db"></span><span><strong>Day 28:</strong> Fertigation — 13:00:45 @ 4 కిలో + Boron 20% @ 250 గ్రా.</span></div>
+      <div class="wk"><span class="dot dp"></span><span><strong>Day 30:</strong> Powdery Mildew preventive spray — Mancozeb @ 2.5 గ్రా/లి.</span></div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="wh" style="background:linear-gradient(135deg,#F57F17,#F9A825)"><h3>🌸 Week 5–7 (Day 36–50) — పరాగసంపర్కం</h3><span>Flowering & Pollination</span></div>
+    <div class="wt">
+      <div class="wk"><span class="dot dw"></span><span><strong>Day 36–42:</strong> ఆడ పూలు కనిపిస్తాయి — మొదట్లో మగ పూలు వస్తాయి, 7–10 రోజుల తర్వాత ఆడ పూలు.</span></div>
+      <div class="wk"><span class="dot do"></span><span><strong>6–9 AM:</strong> Honey bees active time. లేదా చేతి పరాగసంపర్కం చేయండి.</span></div>
+      <div class="wk"><span class="dot dr"></span><span><strong>పరాగసంపర్కం సమయంలో:</strong> Insecticides spray వేయకండి — తేనెటీగలు చనిపోతాయి!</span></div>
+      <div class="wk"><span class="dot dp"></span><span><strong>Fruit Set తర్వాత:</strong> ప్రతి మొక్కకు 3–4 పండ్లు మాత్రమే! మిగిలినవి తొలగించండి.</span></div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="wh" style="background:linear-gradient(135deg,#4A148C,#6A1B9A)"><h3>🍈 Week 7–10 (Day 51–75) — పండు పెరుగుదల</h3><span>Fruit Development</span></div>
+    <div class="wt">
+      <div class="wk"><span class="dot dp"></span><span><strong>Day 51–60:</strong> K ఎరువులు ఎక్కువ ఇవ్వండి. Ca, Mg foliar spray చేయండి.</span></div>
+      <div class="wk"><span class="dot db"></span><span><strong>Calcium Nitrate @ 2 గ్రా/లి:</strong> వారానికి 2 సార్లు spray — fruit cracking నివారణ.</span></div>
+      <div class="wk"><span class="dot dg"></span><span><strong>Day 60–70:</strong> నీళ్ళు క్రమంగా తగ్గించండి.</span></div>
+    </div>
+  </div>
+  <div class="wb">
+    <div class="wh" style="background:linear-gradient(135deg,#880E4F,#C2185B)"><h3>🏆 Week 10–13 (Day 76–90) — కోత</h3><span>Maturity & Harvest</span></div>
+    <div class="wt">
+      <div class="wk"><span class="dot dr"></span><span><strong>కోత 5–7 రోజుల ముందు:</strong> నీళ్ళు పూర్తిగా ఆపండి — TSS పెరుగుతుంది.</span></div>
+      <div class="wk"><span class="dot dw"></span><span><strong>పక్వం సంకేతాలు:</strong> రంగు మార్పు + వాసన + Half-slip crack + Netting పూర్తి.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- S4: నీరు & ఎరువులు -->
+<section class="sec" id="s4">
+  <div class="sh"><span class="si">💧</span><h2>నీటి నిర్వహణ & Fertigation</h2><p>Irrigation Management & Fertigation Schedule</p></div>
+  <div class="card bl">
+    <div class="ct"><span class="ci">💧</span>నీటి నిర్వహణ</div>
+    <div class="ir"><span class="il">అంకురోత్పత్తి</span><span class="iv">3–4 రోజులకు ఒకసారి</span></div>
+    <div class="ir"><span class="il">Vegetative</span><span class="iv">5–7 రోజులకు</span></div>
+    <div class="ir"><span class="il">పూత దశ</span><span class="iv">4–5 రోజులకు (క్రిటికల్!)</span></div>
+    <div class="ir"><span class="il">పండు పెరుగుదల</span><span class="iv">4–6 రోజులకు</span></div>
+    <div class="ir"><span class="il">కోత ముందు</span><span class="iv">5–7 రోజులు ముందు ఆపండి!</span></div>
+    <div class="al danger"><span class="ali">🚫</span><span>అతిగా నీళ్ళు వేయకండి! Fusarium wilt, fruit cracking, తీపి తగ్గుతుంది.</span></div>
+  </div>
+  <div class="fp"><div class="fph pv">🌿 దశ 1: Vegetative (Day 6–25)</div><div class="fpb">
+    <div class="tw"><table>
+      <tr><th>DAS</th><th>ఎరువు</th><th>పరిమాణం/ఎకరా</th></tr>
+      <tr><td>Day 6</td><td>12:61:00 (MAP)</td><td>3.0 కిలో</td></tr>
+      <tr><td>Day 12</td><td>12:61:00 + General Liquid</td><td>3.0 కిలో + 1 లీ</td></tr>
+      <tr><td>Day 20</td><td>13:00:45 + Boron 20%</td><td>4.0 కిలో + 250 గ్రా</td></tr>
+      <tr><td>Day 25</td><td>13:00:45 + Boron</td><td>4.0 కిలో + 250 గ్రా</td></tr>
+    </table></div>
+  </div></div>
+  <div class="fp"><div class="fph pf">🌺 దశ 2: Flowering (Day 25–45)</div><div class="fpb">
+    <div class="tw"><table>
+      <tr><th>DAS</th><th>ఎరువు</th><th>పరిమాణం/ఎకరా</th></tr>
+      <tr><td>Day 30</td><td>SOP + Ca Nitrate</td><td>3 కిలో + 2 కిలో</td></tr>
+      <tr><td>Day 35</td><td>19:19:19 + MgSO4</td><td>3 కిలో + 2 కిలో</td></tr>
+      <tr><td>Day 40</td><td>SOP + Boron foliar</td><td>4 కిలో + 1 గ్రా/లి</td></tr>
+      <tr><td>Day 45</td><td>Calcium Nitrate foliar</td><td>2 గ్రా/లి spray</td></tr>
+    </table></div>
+  </div></div>
+  <div class="fp"><div class="fph pfs">🍈 దశ 3: Fruit Set (Day 45–70)</div><div class="fpb">
+    <div class="tw"><table>
+      <tr><th>DAS</th><th>ఎరువు</th><th>పరిమాణం/ఎకరా</th></tr>
+      <tr><td>Day 50</td><td>SOP (00:00:50)</td><td>5 కిలో</td></tr>
+      <tr><td>Day 55</td><td>Ca Nitrate + MgSO4</td><td>3 కిలో + 2 కిలో</td></tr>
+      <tr><td>Day 60</td><td>SOP + Ca Nitrate foliar</td><td>5 కిలో + 2 గ్రా/లి</td></tr>
+      <tr><td>Day 65</td><td>SOP (చివరి K)</td><td>4 కిలో</td></tr>
+    </table></div>
+    <div class="al ok" style="margin-top:10px"><span class="ali">✅</span><span>K ఈ దశలో చాలా ముఖ్యం — పండు బరువు, తీపి నిర్ణయిస్తుంది.</span></div>
+  </div></div>
+  <div class="fp"><div class="fph pr">🏆 దశ 4: Ripening (Day 70+)</div><div class="fpb">
+    <div class="al warn"><span class="ali">⚠️</span><span>ఈ దశలో ఎరువులు ఆపండి. కోత 5–7 రోజుల ముందు నీళ్ళు ఆపండి.</span></div>
+  </div></div>
+</section>
+
+<!-- S5: పెంపకం -->
+<section class="sec" id="s5">
+  <div class="sh"><span class="si">🌿</span><h2>పంట పెంపకం</h2><p>Pinching, Pruning, Pollination & Fruit Selection</p></div>
+  <div class="card">
+    <div class="ct"><span class="ci">✂️</span>పించింగ్ & ప్రూనింగ్ — చాలా ముఖ్యం!</div>
+    <div class="al danger"><span class="ali">🎯</span><span>3–4 పండ్లు × 1.5–2 కిలో పొందాలంటే సరైన పించింగ్ తప్పకుండా చేయాలి!</span></div>
+    <div class="sc"><div class="sn">1</div><div class="sc-body"><h4>ప్రాథమిక పించింగ్ (Day 25)</h4><p>Main vine 8–10వ Node వద్ద కత్తిరించండి. 2–3 బలమైన side vines వస్తాయి.</p></div></div>
+    <div class="sc"><div class="sn">2</div><div class="sc-body"><h4>7వ Node వరకు Side shoots తొలగించడం</h4><p>1–7వ Node వరకు అన్ని side shoots తొలగించండి. పోషకాలు పైకి వెళ్తాయి.</p></div></div>
+    <div class="sc"><div class="sn">3</div><div class="sc-body"><h4>Fruit Selection (Day 45–50)</h4><p>ప్రతి మొక్కకు 3–4 బలమైన పండ్లే ఉంచండి. మిగిలినవి తొలగించండి.</p></div></div>
+    <div class="sc"><div class="sn">4</div><div class="sc-body"><h4>Fruit Support</h4><p>పెద్ద పండ్లకు Net bag లేదా support ఇవ్వండి. Belly rot నివారణ.</p></div></div>
+  </div>
+  <div class="card gd">
+    <div class="ct"><span class="ci">🌸</span>పరాగసంపర్కం గైడ్</div>
+    <div class="ir"><span class="il">మగ పూలు</span><span class="iv">Day 30–35 (మొదట)</span></div>
+    <div class="ir"><span class="il">ఆడ పూలు</span><span class="iv">Day 37–45 (తర్వాత)</span></div>
+    <div class="ir"><span class="il">సమయం</span><span class="iv">తెల్లవారు 6 AM – 9 AM</span></div>
+    <div class="hb" style="margin-top:12px"><h4>🐝 చేతి పరాగసంపర్కం</h4><p>తెల్లవారుజామున మగ పూని తెంపి, రేకులు తొలగించి, పుప్పొడిని ఆడ పూ stigma పై రుద్దండి. ఒక మగ పూతో 3–4 ఆడ పూలు చేయవచ్చు.</p></div>
+  </div>
+</section>
+
+<!-- S6: పురుగులు — WITH REAL PHOTOS -->
+<section class="sec" id="s6">
+  <div class="sh"><span class="si">🐛</span><h2>పురుగుల గుర్తింపు & నిర్వహణ</h2><p>Pest Identification with Photos</p></div>
+  <div class="al warn"><span class="ali">🔍</span><span>వారానికి 2 సార్లు పొలం survey. 10 మొక్కలు Z-pattern లో చెక్ చేయండి.</span></div>
+
+  <!-- PEST IDENTIFICATION PHOTOS -->
+  <div class="card">
+    <div class="ct"><span class="ci">📸</span>పురుగు గుర్తింపు చిత్రాలు — Pest ID Photos</div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Bactrocera_cucurbitae_male.jpg/320px-Bactrocera_cucurbitae_male.jpg" alt="Fruit fly" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🪰</span><p>Fruit Fly</p></div>
+        </div>
+        <div class="photo-label">🪰 Fruit Fly — Bactrocera cucurbitae</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Aulacophora_foveicollis.jpg/320px-Aulacophora_foveicollis.jpg" alt="Red pumpkin beetle" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🔴</span><p>Red Pumpkin Beetle</p></div>
+        </div>
+        <div class="photo-label">🔴 Red Pumpkin Beetle</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Aphids_on_a_rose_stem.jpg/320px-Aphids_on_a_rose_stem.jpg" alt="Aphids" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🟢</span><p>Aphids</p></div>
+        </div>
+        <div class="photo-label">🟢 Aphids — పేనుబంక</div>
+      </div>
+    </div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Bemisia_tabaci.jpg/320px-Bemisia_tabaci.jpg" alt="Whitefly" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>⬜</span><p>Whitefly</p></div>
+        </div>
+        <div class="photo-label">⬜ Whitefly — తెల్ల ఈగ</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Mite_February_2013.jpg/320px-Mite_February_2013.jpg" alt="Spider mite" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🕷️</span><p>Spider Mite</p></div>
+        </div>
+        <div class="photo-label">🕷️ Spider Mites</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Thrips.jpg/320px-Thrips.jpg" alt="Thrips" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🟡</span><p>Thrips</p></div>
+        </div>
+        <div class="photo-label">🟡 Thrips — నాట్లు</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PEST MANAGEMENT CARDS -->
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>🪰 Fruit Fly — పండు ఈగ (అత్యంత ప్రమాదకరం)</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-hi">అత్యధిక హాని</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">🔍 గుర్తింపు</div><p>పసుపు-నారింజ ఈగ, 6–8 mm. ఆడ ఈగ పండు చర్మంలో గుడ్లు పెడుతుంది. పండుపై చిన్న రంధ్రాలు కనిపిస్తాయి. నష్టం 30–100%!</p>
+      <div class="pt">🌿 Organic నివారణ</div>
+      <ul><li>Cue-lure Pheromone trap: 6–8/ఎకరా</li><li>కుళ్ళిన పండ్లు వెంటనే నాశనం</li><li>Nylon net bag తో పండ్లు wrap చేయండి</li><li>Protein bait: Malathion 10ml + 100 గ్రా బెల్లం / 10 లీ నీళ్ళు</li></ul>
+      <div class="pt">⚗️ Chemical నివారణ</div>
+      <ul><li><strong>Malathion 50 EC @ 2 ml/లి</strong> + Jaggery — 10 రోజులకు</li><li><strong>Chlorantraniliprole (Coragen) @ 0.3 ml/లి</strong></li><li><strong>Dimethoate @ 2 ml/లి</strong></li></ul>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>🔴 Red Pumpkin Beetle — ఎర్ర పురుగు</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-hi">అత్యధిక హాని</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">🔍 గుర్తింపు</div><p>5–8 mm, ముదురు నారింజ/ఎర్ర beetle. మొక్క మొదలు నేలలో గుడ్లు. మొక్కలు చిన్నగా ఉన్నప్పుడు చాలా ప్రమాదకరం.</p>
+      <div class="pt">💔 నష్టం</div><p>ఆకులు, పూలు, పండ్లపై రంధ్రాలు. తీవ్రంగా ఉంటే మళ్ళీ విత్తాలి.</p>
+      <div class="pt">🛡️ నివారణ</div>
+      <ul><li>ఉదయం చేతితో పట్టుకొని నాశనం చేయండి</li><li>నేలపై బూడిద చల్లడం తాత్కాలిక నివారణ</li><li><strong>Carbaryl 10D @ 25 కిలో/హెక్టారు</strong> soil</li><li><strong>Dimethoate @ 2 ml/లి</strong> spray</li><li>వేసవి దుక్కి — grubs, pupae నశిస్తాయి</li></ul>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>🟢 Aphids — పేనుబంక</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-md">మధ్యస్థ హాని</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">🔍 గుర్తింపు</div><p>1.5 mm చిన్న పేలు. ఆకు అడి భాగంలో సమూహంగా. వేసవిలో పసుపు, చల్లగా ఉంటే పచ్చ/నల్ల. Honeydew స్రావం → Sooty mould → Mosaic virus వ్యాపిస్తుంది.</p>
+      <div class="pt">🛡️ నివారణ</div>
+      <ul><li>Silver mulch — aphids 60% తక్కువ</li><li>Yellow sticky traps</li><li>Neem oil @ 3–5 ml/లి</li><li><strong>Imidacloprid @ 0.5 ml/లి</strong></li><li><strong>Acetamiprid @ 0.3 గ్రా/లి</strong></li></ul>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>⬜ Whitefly + 🟡 Thrips + 🕷️ Spider Mites</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-md">మధ్యస్థ హాని</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">⬜ Whitefly నివారణ</div>
+      <ul><li>Silver mulch అత్యంత effective</li><li><strong>Thiamethoxam 25 WG @ 0.2 గ్రా/లి</strong></li><li><strong>Spiromesifen @ 1 ml/లి</strong></li></ul>
+      <div class="pt">🟡 Thrips నివారణ</div>
+      <ul><li>Blue sticky traps</li><li><strong>Spinosad @ 0.5 ml/లి</strong></li><li><strong>Profenofos+Cypermethrin @ 2 ml/లి</strong></li></ul>
+      <div class="pt">🕷️ Spider Mites నివారణ</div>
+      <ul><li>నీళ్ళు spray చేసి mites కడగండి</li><li>Neem oil @ 3 ml/లి</li><li><strong>Abamectin @ 0.5 ml/లి</strong></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- S7: వ్యాధులు — WITH DISEASE PHOTOS -->
+<section class="sec" id="s7">
+  <div class="sh"><span class="si">🍄</span><h2>వ్యాధులు & Fungicide నిర్వహణ</h2><p>Disease Symptoms with Photos</p></div>
+
+  <!-- DISEASE SYMPTOM PHOTOS -->
+  <div class="card">
+    <div class="ct"><span class="ci">📸</span>వ్యాధి లక్షణ చిత్రాలు — Disease Symptom Photos</div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Powdery_mildew_on_a_zucchini_leaf.jpg/320px-Powdery_mildew_on_a_zucchini_leaf.jpg" alt="Powdery mildew" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🤍</span><p>Powdery Mildew</p></div>
+        </div>
+        <div class="photo-label">🤍 Powdery Mildew — తెల్ల పొడి</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Cucumber_Downy_Mildew.jpg/320px-Cucumber_Downy_Mildew.jpg" alt="Downy mildew cucurbit" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🟡</span><p>Downy Mildew</p></div>
+        </div>
+        <div class="photo-label">🟡 Downy Mildew — తడి తెగులు</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Fusarium_wilt_tomato.jpg/320px-Fusarium_wilt_tomato.jpg" alt="Fusarium wilt" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🟤</span><p>Fusarium Wilt</p></div>
+        </div>
+        <div class="photo-label">🟤 Fusarium Wilt — వాడు తెగులు</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="al info"><span class="ali">🔬</span><span>Contact + Systemic fungicide మార్చి మార్చి వాడండి. Resistance రాకుండా ఉంటుంది.</span></div>
+
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>🤍 Powdery Mildew — పొడి తెగులు (Podosphaera xanthii)</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-hi">అత్యధిక హాని</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">🔍 లక్షణాలు</div><p>ఆకు పై భాగంపై తెల్లటి పిండి వంటి పూత. పాత ఆకులపై మొదలు. పొడి వాతావరణం + తెల్లవారు మంచు అనుకూలం. తీవ్రంగా ఉంటే ఆకు పైపైన కుళ్ళుతుంది.</p>
+      <div class="pt">⚗️ నివారణ</div>
+      <ul><li>Wettable Sulfur 80 WP @ 20 గ్రా/10 లీ</li><li>Hexaconazole 5 SC @ 1 ml/లి</li><li>Carbendazim @ 0.5 గ్రా/లి</li></ul>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>🟡 Downy Mildew — తడి తెగులు (Pseudoperonospora cubensis)</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-hi">అత్యధిక హాని</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">🔍 లక్షణాలు</div><p>ఆకు పై భాగంపై పసుపు కోణాకార మచ్చలు. ఆకు అడి భాగంపై తెలుపు–బూడిద వృద్ధి (తడిగా ఉన్నప్పుడు). వేగంగా వ్యాపిస్తుంది. 15–23°C, అధిక తేమలో వస్తుంది.</p>
+      <div class="pt">⚗️ నివారణ</div>
+      <ul><li><strong>Metalaxyl 8% + Mancozeb 64% WP (Ridomil) @ 2 గ్రా/లి</strong></li><li>Mancozeb 75 WP @ 2.5 గ్రా/లి preventive spray</li><li>తడి వాతావరణంలో 7 రోజులకు ఒకసారి</li></ul>
+    </div>
+  </div>
+
+  <div class="pc">
+    <div class="ph" onclick="toggleP(this)">
+      <h3>🟤 Fusarium Wilt + 🟫 Gummy Stem Blight</h3>
+      <div style="display:flex;align-items:center;gap:9px"><span class="sev sh-hi">అత్యంత ప్రమాదకరం</span><button class="cb">▼</button></div>
+    </div>
+    <div class="pb">
+      <div class="pt">🔍 Fusarium Wilt లక్షణాలు</div><p>మొక్క ఒక్కసారిగా వాడుతుంది. కాండం కోస్తే గోధుమ రంగు xylem. ఒకసారి వచ్చిన నేలలో ఏళ్ళ తరబడి ఉంటుంది.</p>
+      <div class="pt">🔍 Gummy Stem Blight లక్షణాలు</div><p>కాండంపై నీళ్ళు చేరిన గాయాలు → ఎండుతాయి. తేనె లాంటి పదార్థం కారుతుంది. ఆకు అంచులపై పెద్ద మచ్చలు.</p>
+      <div class="pt">⚗️ నివారణ</div>
+      <ul><li>Crop rotation (3–4 సంవత్సరాలు cucurbits వేయకండి)</li><li>Trichoderma viride @ 1 కిలో/ఎకరా</li><li>Chlorothalonil 75 WP @ 2 గ్రా/లి preventive</li><li>Azoxystrobin @ 1 ml/లి systemic</li></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">📋</span>Fungicide Spray షెడ్యూల్</div>
+    <div class="tw"><table>
+      <tr><th>DAS</th><th>వ్యాధి</th><th>Fungicide</th><th>డోసు/లి</th></tr>
+      <tr><td>20–25</td><td>Preventive</td><td>Mancozeb 75 WP</td><td>2.5 గ్రా</td></tr>
+      <tr><td>30–35</td><td>Powdery Mildew</td><td>Wettable Sulfur</td><td>2 గ్రా</td></tr>
+      <tr><td>40–45</td><td>Downy Mildew</td><td>Ridomil (Metalaxyl+Mancozeb)</td><td>2 గ్రా</td></tr>
+      <tr><td>50–55</td><td>Gummy Stem Blight</td><td>Chlorothalonil 75 WP</td><td>2 గ్రా</td></tr>
+      <tr><td>60–65</td><td>Powdery Mildew</td><td>Hexaconazole 5 SC</td><td>1 ml</td></tr>
+      <tr><td>70</td><td>Systemic</td><td>Azoxystrobin+Difenoconazole</td><td>0.5+0.5 ml</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- S8: కలుపు -->
+<section class="sec" id="s8">
+  <div class="sh"><span class="si">🌾</span><h2>కలుపు నిర్వహణ</h2><p>Weed Management</p></div>
+  <div class="card rd">
+    <div class="ct"><span class="ci">⏰</span>క్రిటికల్ పీరియడ్</div>
+    <div class="hb"><h4>⚠️ మొదటి 30 రోజులు అత్యంత ముఖ్యమైనవి!</h4><p>మొదటి 30 రోజులలో కలుపు నిర్వహణ లేకపోతే దిగుబడి 40–60% తగ్గుతుంది.</p></div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="ci">⚗️</span>Herbicide నిర్వహణ</div>
+    <div class="tw"><table>
+      <tr><th>Herbicide</th><th>రకం</th><th>సమయం</th><th>లక్ష్యం</th></tr>
+      <tr><td>Pendimethalin 30 EC</td><td>Pre-emergence</td><td>విత్తిన 2 రోజులలో</td><td>Grasses + broadleaves</td></tr>
+      <tr><td>Bensulide</td><td>Pre-emergence</td><td>విత్తిన వెంటనే</td><td>Annual weeds</td></tr>
+      <tr><td>Clethodim (Select)</td><td>Post-emergence (grass)</td><td>3–5 ఆకుల దశ</td><td>Grassy weeds</td></tr>
+      <tr><td>Halosulfuron (Sandea)</td><td>Post-emergence (broadleaf)</td><td>3–5 true leaves</td><td>Nutsedge + broadleaves</td></tr>
+    </table></div>
+    <div class="al ok" style="margin-top:10px"><span class="ali">💡</span><span>Silver-Black mulch వేస్తే కలుపు 70–80% తగ్గుతుంది. ఖర్చు పెట్టినా ప్రయోజనాలు ఎక్కువ!</span></div>
+  </div>
+</section>
+
+<!-- S9: లోపాలు — WITH DEFICIENCY PHOTOS -->
+<section class="sec" id="s9">
+  <div class="sh"><span class="si">🔬</span><h2>పోషక లోపాల గుర్తింపు & నివారణ</h2><p>Nutrient Deficiency with Leaf Photos</p></div>
+
+  <!-- DEFICIENCY IDENTIFICATION PHOTOS -->
+  <div class="card">
+    <div class="ct"><span class="ci">📸</span>లోప గుర్తింపు చిత్రాలు — Deficiency ID Photos</div>
+    <div class="photo-row">
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Yellowleaf.jpg/320px-Yellowleaf.jpg" alt="Nitrogen deficiency" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🟡</span><p>N Deficiency</p></div>
+        </div>
+        <div class="photo-label">🟡 N లోపం — పసుపు ఆకులు</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Iron_deficiency_in_Tomato_plants.jpg/320px-Iron_deficiency_in_Tomato_plants.jpg" alt="Iron deficiency" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🌿</span><p>Fe Deficiency</p></div>
+        </div>
+        <div class="photo-label">🌿 Fe లోపం — Interveinal chlorosis</div>
+      </div>
+      <div class="photo-card">
+        <div class="img-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Potassium_deficiency.jpg/320px-Potassium_deficiency.jpg" alt="Potassium deficiency" onerror="this.parentElement.querySelector('.img-fallback').style.display='block';this.style.display='none'">
+          <div class="img-fallback" style="display:none"><span>🍂</span><p>K Deficiency</p></div>
+        </div>
+        <div class="photo-label">🍂 K లోపం — ఆకు అంచులు కాలినట్లు</div>
+      </div>
+    </div>
+    <div class="al info"><span class="ali">💡</span><span><strong>Mobile nutrients (N, P, K, Mg):</strong> పాత ఆకులలో ముందు లోపం | <strong>Immobile (Ca, Fe, Zn, B):</strong> కొత్త ఆకులలో ముందు లోపం</span></div>
+  </div>
+
+  <div class="dc" style="border-left-color:#F57F17">
+    <div class="dh"><div class="dn">Nitrogen (N) లోపం</div><span class="de">పాత ఆకులు ముందు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">పాత ఆకులు uniform గా పసుపు అవుతాయి (వేన్ సహా). మొక్క వృద్ధి మందగిస్తుంది.</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> Urea @ 2 గ్రా/లి foliar. Calcium Nitrate @ 2 గ్రా/లి.</div>
+  </div>
+
+  <div class="dc" style="border-left-color:#880E4F">
+    <div class="dh"><div class="dn">Potassium (K) లోపం</div><span class="de">పాత ఆకులు ముందు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">ఆకు అంచులు కాలినట్లు (scorched) మొదట. అంచు నుండి లోపలికి వస్తుంది. పండ్లు పగులుతాయి, తీపి తక్కువ.</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> SOP @ 5 కిలో/ఎకరా డ్రిప్. Potassium Nitrate 1–2% foliar.</div>
+  </div>
+
+  <div class="dc" style="border-left-color:#D32F2F">
+    <div class="dh"><div class="dn">Calcium (Ca) లోపం</div><span class="de">కొత్త ఆకులు ముందు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">కొత్త ఆకులు వంకరగా. ఆకు అంచులు upward వంగుతాయి. పండ్లు పగులుతాయి (Blossom end rot వంటి).</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> Calcium Nitrate @ 2–3 గ్రా/లి foliar spray. వారానికి 2 సార్లు పండు దశలో.</div>
+  </div>
+
+  <div class="dc" style="border-left-color:#1B5E20">
+    <div class="dh"><div class="dn">Magnesium (Mg) లోపం</div><span class="de">పాత ఆకులు ముందు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">Interveinal chlorosis — వేన్లు పచ్చగా, మధ్య పసుపు (Marble pattern). పాత ఆకులపై మొదలు.</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> MgSO4 (Epsom Salt) @ 10 గ్రా/లి foliar. Basal @ 25 కిలో/ఎకరా.</div>
+  </div>
+
+  <div class="dc" style="border-left-color:#F4720B">
+    <div class="dh"><div class="dn">Iron (Fe) లోపం</div><span class="de">కొత్త ఆకులు ముందు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">కొత్త ఆకులు పసుపు కానీ వేన్లు పచ్చగా ఉంటాయి. pH > 7 నేలలో ఎక్కువ వస్తుంది.</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> Chelated Iron (Fe-EDTA) @ 0.5–1 గ్రా/లి. pH 6.5 లోపు ఉంచండి.</div>
+  </div>
+
+  <div class="dc" style="border-left-color:#4A148C">
+    <div class="dh"><div class="dn">Zinc (Zn) లోపం</div><span class="de">కొత్త ఆకులు ముందు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">"Little leaf" — కొత్త ఆకులు చిన్నగా, సన్నగా. Rosette formation. Internode shortening.</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> ZnSO4 @ 0.5 గ్రా/లి foliar. Chelated Zinc. Basal @ 5 కిలో/ఎకరా.</div>
+  </div>
+
+  <div class="dc" style="border-left-color:#E65100">
+    <div class="dh"><div class="dn">Boron (B) లోపం</div><span class="de">పూలు & కొత్త ఆకులు</span></div>
+    <div class="dsa"><div class="dst">🔍 లక్షణాలు</div><div class="dsb">Terminal buds చనిపోతాయి (Witches' broom). కొత్త ఆకులు మందంగా, leather-like. పూలు రాలుతాయి. పండ్లలో cracks, hard spots.</div></div>
+    <div class="dfx"><strong>✅ నివారణ:</strong> Boron 20% @ 1 గ్రా/లి foliar (పూత ముందు). Borax @ 0.5 కిలో/ఎకరా soil. జాగ్రత్త — అతిగా వేస్తే toxic!</div>
+  </div>
+</section>
+
+<!-- S10: కోత -->
+<section class="sec" id="s10">
+  <div class="sh"><span class="si">🏆</span><h2>కోత & పంట తర్వాత నిర్వహణ</h2><p>Harvest & Post-Harvest</p></div>
+  <div class="gb">
+    <h2>🎯 లక్ష్య దిగుబడి</h2><p>4,000 మొక్కలు × 3.5 పండ్లు × 1.75 కిలో = ~24.5 టన్నులు/ఎకరా</p>
+    <div class="gn2">
+      <div class="gnu"><strong>4,000</strong><span>మొక్కలు/ఎకరా</span></div>
+      <div class="gnu"><strong>3.5 పండ్లు</strong><span>సగటు/మొక్క</span></div>
+      <div class="gnu"><strong>24.5 T</strong><span>లక్ష్య దిగుబడి</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct"><span class="ci">🔍</span>పండు పక్వం గుర్తింపు</div>
+    <div class="ir"><span class="il">రంగు మార్పు</span><span class="iv">పచ్చ → పసుపు/క్రీమ్</span></div>
+    <div class="ir"><span class="il">సుగంధం</span><span class="iv">ముక్కు చివర తీపి వాసన</span></div>
+    <div class="ir"><span class="il">Half Slip</span><span class="iv">తొడిమ వద్ద crack ఏర్పడుతుంది</span></div>
+    <div class="ir"><span class="il">Netting</span><span class="iv">పూర్తి netting pattern</span></div>
+    <div class="ir"><span class="il">Tendril</span><span class="iv">పండుకు దగ్గర tendril ఎండుతుంది</span></div>
+    <div class="al warn" style="margin-top:10px"><span class="ali">⚠️</span><span>కోత 5–7 రోజుల ముందు నీళ్ళు ఆపండి — TSS (తీపి) పెరుగుతుంది!</span></div>
+  </div>
+  <div class="card gn">
+    <div class="ct"><span class="ci">📦</span>పంట తర్వాత నిర్వహణ</div>
+    <div class="ir"><span class="il">Room Temp నిల్వ</span><span class="iv">2–4 రోజులు</span></div>
+    <div class="ir"><span class="il">Cold Storage (2–4°C)</span><span class="iv">2–3 వారాలు</span></div>
+    <div class="ir"><span class="il">Grading A</span><span class="iv">> 2 కిలో</span></div>
+    <div class="ir"><span class="il">Grading B</span><span class="iv">1.5–2 కిలో</span></div>
+  </div>
+</section>
+
+<!-- S11: COMPANION PLANTING -->
+<section class="sec" id="s11">
+  <div class="sh"><span class="si">🪴</span><h2>Companion Planting</h2><p>సహజ సంరక్షణ — Natural Protection & Yield Boost</p></div>
+  <div class="al ok"><span class="ali">🌿</span><span>Companion plants వాడడం వల్ల pesticide ఖర్చు తగ్గుతుంది, natural enemies పెరుగుతాయి, pollinators ఎక్కువ వస్తాయి.</span></div>
+
+  <div class="companion-grid">
+    <div class="companion-card">
+      <h4>🌼 Marigold (బంతి పూవు)</h4>
+      <p><strong>ప్రయోజనం:</strong> Nematodes నివారణ, whitefly పురుగులను దూరంగా ఉంచుతుంది. Pollinators ఆకర్షిస్తుంది.<br><strong>సిఫారసు:</strong> పొలం అంచులలో మస్క్‌మెలన్ వరుసలకు లంబంగా నాటండి. 2–3 వరుసలు మస్క్‌మెలన్‌కు 1 వరుసు Marigold నిష్పత్తి.</p>
+    </div>
+    <div class="companion-card">
+      <h4>🌻 Sunflower (పొద్దుతిరుగుడు)</h4>
+      <p><strong>ప్రయోజనం:</strong> Honey bees ఆకర్షిస్తుంది → pollination పెరుగుతుంది. Aphids కోసం predators వస్తాయి.<br><strong>సిఫారసు:</strong> పొలం అంచులలో నాటండి. Taller అవుతే muskmelon కి shade వేయకుండా జాగ్రత్తపడండి.</p>
+    </div>
+    <div class="companion-card">
+      <h4>🫘 Beans (బీన్స్)</h4>
+      <p><strong>ప్రయోజనం:</strong> N fixation — నేలలో Nitrogen స్థిరీకరిస్తుంది. Soil health మెరుగవుతుంది.<br><strong>సిఫారసు:</strong> మస్క్‌మెలన్ వరుసల మధ్య intercrop గా నాటండి. Vine crops ఒకదానికొకటి అడ్డు రాకూడదు.</p>
+    </div>
+    <div class="companion-card">
+      <h4>🌽 Corn / Sorghum</h4>
+      <p><strong>ప్రయోజనం:</strong> Windbreak గా పనిచేస్తుంది. Aphid-borne viruses వ్యాప్తిని తగ్గిస్తుంది. Root nematodes నియంత్రణ.<br><strong>సిఫారసు:</strong> పొలం అంచులలో wind direction ప్రకారం 2–3 వరుసలు నాటండి.</p>
+    </div>
+    <div class="companion-card">
+      <h4>🌿 Mint (పుదీనా)</h4>
+      <p><strong>ప్రయోజనం:</strong> Aphids, ants, beetles దూరంగా ఉంటాయి. Strong smell pest repellent గా పనిచేస్తుంది.<br><strong>సిఫారసు:</strong> Pots లో నాటి పొలం అంచులలో పెట్టండి — లేదా నేలలో నాటితే aggressive గా వ్యాపిస్తుంది!</p>
+    </div>
+    <div class="companion-card">
+      <h4>🌿 Basil (తులసి / బేసిల్)</h4>
+      <p><strong>ప్రయోజనం:</strong> Aphids, thrips, whitefly దూరం చేస్తుంది. Aroma insect repellent గా పనిచేస్తుంది.<br><strong>సిఫారసు:</strong> మస్క్‌మెలన్ మొక్కల మధ్య gaps లో నాటండి.</p>
+    </div>
+    <div class="companion-card">
+      <h4>🌿 Radish (ముల్లంగి)</h4>
+      <p><strong>ప్రయోజనం:</strong> Leaf eating insects, fruit borers దూరం చేస్తుంది.<br><strong>సిఫారసు:</strong> Trap crop గా పొలం అంచులలో నాటండి. Radish పై insects collect అయ్యాక తొలగించండి.</p>
+    </div>
+    <div class="companion-card">
+      <h4>❌ మస్క్‌మెలన్ పక్క వేయకూడని పంటలు</h4>
+      <p><strong>Cucumber:</strong> ఒకే viruses share చేస్తాయి, competition ఎక్కువ.<br><strong>Fennel:</strong> Cucurbits వృద్ధిని inhibit చేస్తుంది.<br><strong>Potato:</strong> Common diseases share చేస్తాయి.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">📊</span>Companion Planting ప్రయోజనాల సారాంశం</div>
+    <div class="tw"><table>
+      <tr><th>మొక్క</th><th>ప్రయోజనం</th><th>స్థానం</th></tr>
+      <tr><td>Marigold</td><td>Nematodes, whitefly నివారణ</td><td>పొలం అంచు</td></tr>
+      <tr><td>Sunflower</td><td>Pollinator attraction</td><td>పొలం అంచు</td></tr>
+      <tr><td>Beans</td><td>N fixation, soil health</td><td>Row మధ్య</td></tr>
+      <tr><td>Sorghum/Corn</td><td>Windbreak, virus నివారణ</td><td>గాలి వచ్చే వైపు</td></tr>
+      <tr><td>Basil/Mint</td><td>Aphid, thrips repellent</td><td>Row మధ్య</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- S12: GROWTH REGULATORS -->
+<section class="sec" id="s12">
+  <div class="sh"><span class="si">💊</span><h2>Plant Growth Regulators (PGR)</h2><p>వృద్ధి నియంత్రకాలు — పూత & దిగుబడి పెంచడానికి</p></div>
+  <div class="al info"><span class="ali">⚠️</span><span>PGR లు చాలా powerful. సరైన దశలో, సరైన concentration లో వాడితేనే ప్రయోజనం. అతిగా వేస్తే counter-productive!</span></div>
+
+  <div class="pgr-card">
+    <h4>🌺 Ethephon (Ethrel) — ఆడ పూలు పెంచడానికి</h4>
+    <p><strong>Active ingredient:</strong> Ethephon 39% SL (Bayer Ethrel)<br>
+    <strong>పనిచేయడం:</strong> మొక్కలో Ethylene గా convert అయ్యి ఆడ పూలు ఎక్కువగా వచ్చేలా చేస్తుంది.<br>
+    <strong>సిఫారసు dose:</strong> 250 ppm (Ethrel 39% SL @ 0.65 ml/లి నీళ్ళు)<br>
+    <strong>వేసే దశ:</strong> 2వ true leaf దశ మరియు 4వ true leaf దశలో రెండు spray<br>
+    <strong>ప్రయోజనం:</strong> Female flowers ఎక్కువ → fruit set ఎక్కువ → దిగుబడి పెరుగుతుంది<br>
+    <strong>జాగ్రత్త:</strong> 250 ppm కంటే ఎక్కువ వేస్తే male flowers చాలా తక్కువ అవుతాయి → pollination కష్టం</p>
+  </div>
+
+  <div class="pgr-card" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-left-color:#2E7D32">
+    <h4 style="color:#1B5E20">🌸 NAA (Naphthalene Acetic Acid) — పూల రాలికపోకుండా</h4>
+    <p style="color:#1B5E20"><strong>Product:</strong> Katyayani Alpha NAA 4.5% SL<br>
+    <strong>Dose:</strong> 1–1.5 ml / 4.5 లీ నీళ్ళు<br>
+    <strong>వేసే దశ:</strong> పూత దశ మొదలైన వెంటనే (first female flower)<br>
+    <strong>ప్రయోజనం:</strong> పూలు రాలిపోకుండా నిరోధిస్తుంది, fruit set మెరుగవుతుంది, పండు సైజు పెరుగుతుంది<br>
+    <strong>జాగ్రత్త:</strong> అతిగా వేస్తే fruit deformation వస్తుంది</p>
+  </div>
+
+  <div class="pgr-card" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2);border-left-color:#E65100">
+    <h4 style="color:#BF360C">🍈 GA3 (Gibberellic Acid) — పండు సైజు పెంచడానికి</h4>
+    <p style="color:#BF360C"><strong>Product:</strong> Pro-Gibb T&O (GA3 0.001%)<br>
+    <strong>Dose:</strong> 1.25 ml/లి నీళ్ళు (very dilute!)<br>
+    <strong>వేసే దశ:</strong> Fruit set దశ తర్వాత, పండు egg size అయినప్పుడు<br>
+    <strong>ప్రయోజనం:</strong> Cell elongation వల్ల పండు పెద్దది అవుతుంది, harvest quantity పెరుగుతుంది<br>
+    <strong>జాగ్రత్త:</strong> GA3 అతిగా వేస్తే TSS (తీపి) తగ్గుతుంది — పరిమితిలో వాడండి</p>
+  </div>
+
+  <div class="pgr-card" style="background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border-left-color:#1565C0">
+    <h4 style="color:#0D47A1">💧 Brassinolide / Brassinosteroids — Stress నుండి recover</h4>
+    <p style="color:#0D47A1"><strong>Product:</strong> Various commercial products available<br>
+    <strong>Dose:</strong> Label చూడండి (చాలా తక్కువ)<br>
+    <strong>వేసే దశ:</strong> Heat wave లేదా drought stress తర్వాత<br>
+    <strong>ప్రయోజనం:</strong> Heat/drought stress తర్వాత plant recovery వేగంగా. Photosynthesis improve అవుతుంది</p>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">📋</span>PGR Summary Table</div>
+    <div class="tw"><table>
+      <tr><th>PGR</th><th>దశ</th><th>Dose</th><th>ప్రయోజనం</th></tr>
+      <tr><td>Ethephon 250 ppm</td><td>2nd + 4th true leaf</td><td>0.65 ml/లి</td><td>Female flowers ↑</td></tr>
+      <tr><td>NAA 4.5% SL</td><td>First female flower</td><td>1–1.5 ml/4.5 లీ</td><td>Fruit set ↑, flower drop ↓</td></tr>
+      <tr><td>GA3 0.001%</td><td>Fruit egg size</td><td>1.25 ml/లి</td><td>Fruit size ↑</td></tr>
+      <tr><td>Calcium Nitrate</td><td>Fruit development</td><td>2 గ్రా/లి foliar</td><td>Fruit cracking ↓</td></tr>
+    </table></div>
+    <div class="al warn" style="margin-top:10px"><span class="ali">⚠️</span><span>PGR లు ఎప్పుడూ label చదివి వాడండి. Temperature > 35°C లో spray చేయకండి. తెల్లవారుజామున లేదా సాయంత్రం spray మంచిది.</span></div>
+  </div>
+</section>
+
+<!-- S13: WEATHER STRESS MANAGEMENT -->
+<section class="sec" id="s13">
+  <div class="sh"><span class="si">🌤️</span><h2>వాతావరణ ఒత్తిడి నిర్వహణ</h2><p>Weather Stress Management — Heat, Rain, Flood, Cold</p></div>
+
+  <div class="weather-card wc-heat">
+    <h4 style="color:#BF360C">🌡️ అధిక ఉష్ణోగ్రత (Heat Wave) > 40°C</h4>
+    <ul style="color:#BF360C">
+      <li>ఉదయం 8–10 AM మరియు సాయంత్రం 4–6 PM మాత్రమే నీళ్ళు పెట్టండి</li>
+      <li>Mulching తప్పనిసరి — నేల ఉష్ణోగ్రత 5–8°C తక్కువగా ఉంటుంది</li>
+      <li>Shade net 25–30% వాడవచ్చు — పూత దశలో heat stress తగ్గుతుంది</li>
+      <li>Kaolin clay spray (తెల్లటి protective coating) — 5% solution వేయవచ్చు</li>
+      <li>Brassinolide foliar spray — heat stress recovery వేగంగా</li>
+      <li>పరాగసంపర్కం సమయంలో (6–9 AM) spray చేయకండి — pollen viability తగ్గుతుంది</li>
+      <li>Potassium Silicate @ 2–3 ml/లి foliar — heat tolerance పెరుగుతుంది</li>
+      <li>నీటి పరిమాణం 20–30% పెంచండి — evapotranspiration ఎక్కువ</li>
+    </ul>
+  </div>
+
+  <div class="weather-card wc-rain">
+    <h4 style="color:#0D47A1">🌧️ అకాల వర్షాలు — Unseasonal Rains</h4>
+    <ul style="color:#0D47A1">
+      <li>వర్షం తర్వాత వెంటనే field drainage check చేయండి</li>
+      <li>Water stagnation వెంటనే తొలగించండి — 24 గంటల లోపు</li>
+      <li>వర్షం తర్వాత preventive fungicide spray — Mancozeb @ 2.5 గ్రా/లి</li>
+      <li>Downy mildew కోసం వర్షం తర్వాత Metalaxyl+Mancozeb spray</li>
+      <li>Gummy stem blight రాకుండా Chlorothalonil spray</li>
+      <li>వర్షం తర్వాత పొలంలోకి వెళ్ళి manual weeding చేయకండి — రోగ వ్యాప్తి అవుతుంది</li>
+      <li>Fruit protection కోసం straw mulch pandu కింద పెట్టండి</li>
+    </ul>
+  </div>
+
+  <div class="weather-card wc-flood">
+    <h4 style="color:#1B5E20">🌊 వరద / అధిక వర్షం — Flood / Waterlogging Management</h4>
+    <ul style="color:#1B5E20">
+      <li><strong>వెంటనే:</strong> Field నుండి నీళ్ళు వెలుపలికి పోయేందుకు channels తెరవండి</li>
+      <li>Raised beds వాడినట్లయితే waterlogging తక్కువగా ఉంటుంది</li>
+      <li>నీళ్ళు తగ్గిన తర్వాత వేర్లకు oxygen దోహదం చేయడానికి light cultivation</li>
+      <li>Fusarium wilt, Root rot వస్తాయి — Trichoderma viride soil drench వేయండి</li>
+      <li>N తక్కువ అవుతుంది — Urea light dose వేయండి (leaching వల్ల)</li>
+      <li>Sulphate of potash spray — flooding తర్వాత recovery కు</li>
+      <li>5–7 రోజుల waterlogging అయితే పంట నష్టం చాలా ఎక్కువ — replant పరిశీలించండి</li>
+      <li><strong>Long term:</strong> Deep ditches తవ్వండి — field periphery drainage system</li>
+    </ul>
+  </div>
+
+  <div class="weather-card wc-cold">
+    <h4 style="color:#3949AB">🌨️ చల్లని వాతావరణం — Cold Stress < 15°C</h4>
+    <ul style="color:#3949AB">
+      <li>మస్క్‌మెలన్ మంచు సహించదు — Frost ఉంటే తప్పకుండా protect చేయండి</li>
+      <li>Low Plastic Tunnel technique — రాత్రి temperature 3–5°C పెరుగుతుంది</li>
+      <li>Black mulch వేయడం వల్ల నేల ఉష్ణోగ్రత maintain అవుతుంది</li>
+      <li>పొటాష్ ఎరువులు పెంచండి — cold tolerance మెరుగవుతుంది</li>
+      <li>Foliar spray తెల్లవారుజామున చేయకండి — frost burn వస్తుంది</li>
+      <li>Germination కనీసం 15°C ఉండాలి, 23–25°C optimal</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">📊</span>వాతావరణ సమస్యలు — Quick Reference</div>
+    <div class="tw"><table>
+      <tr><th>సమస్య</th><th>లక్షణాలు</th><th>వెంటనే చేయాల్సింది</th></tr>
+      <tr><td>Heat Wave</td><td>పూలు రాలుతాయి, fruit set తక్కువ</td><td>Shade net, K spray, తెల్లవారు నీళ్ళు</td></tr>
+      <tr><td>అకాల వర్షం</td><td>Downy mildew, Gummy stem blight</td><td>Fungicide spray + drainage</td></tr>
+      <tr><td>Waterlogging</td><td>Root rot, Fusarium wilt</td><td>Drainage + Trichoderma drench</td></tr>
+      <tr><td>Drought</td><td>పూలు రాలుతాయి, fruit cracking</td><td>Drip పెంచండి, K spray</td></tr>
+      <tr><td>Cold</td><td>Growth slow, fruit ripening ఆలస్యం</td><td>Plastic tunnel, Black mulch</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- S14: GRAFTING TECHNIQUE -->
+<section class="sec" id="s14">
+  <div class="sh"><span class="si">✂️</span><h2>Grafting Technique</h2><p>Fusarium Wilt నివారణకు — Advanced Farming</p></div>
+  <div class="al info"><span class="ali">🔬</span><span>Grafting ముఖ్యంగా Fusarium wilt తీవ్రంగా ఉన్న నేలలకు. Grafted plants yield 30–40% ఎక్కువ, disease resistance ఎక్కువ.</span></div>
+
+  <div class="card gn">
+    <div class="ct"><span class="ci">🌱</span>Grafting అవసరమెందుకు?</div>
+    <div class="g2">
+      <div>
+        <p style="font-weight:700;font-size:.85rem;color:var(--gn);margin-bottom:8px">✅ Grafting వల్ల ప్రయోజనాలు</p>
+        <div class="wk"><span class="dot dg"></span><span>Fusarium wilt నివారణ (ముఖ్యమైన వ్యాధి)</span></div>
+        <div class="wk"><span class="dot dg"></span><span>Root system మరింత బలంగా అవుతుంది</span></div>
+        <div class="wk"><span class="dot dg"></span><span>Drought & heat tolerance పెరుగుతుంది</span></div>
+        <div class="wk"><span class="dot dg"></span><span>దిగుబడి 30–40% ఎక్కువ</span></div>
+        <div class="wk"><span class="dot dg"></span><span>Continuous cropping possible</span></div>
+      </div>
+      <div>
+        <p style="font-weight:700;font-size:.85rem;color:#D32F2F;margin-bottom:8px">⚠️ జాగ్రత్తలు</p>
+        <div class="wk"><span class="dot dr"></span><span>Cucurbita rootstock వాడితే TSS తగ్గవచ్చు</span></div>
+        <div class="wk"><span class="dot dr"></span><span>ఖర్చు ఎక్కువ (3x normal seedling)</span></div>
+        <div class="wk"><span class="dot dr"></span><span>Skill అవసరం — practice కావాలి</span></div>
+        <div class="wk"><span class="dot dr"></span><span>Healing chamber తప్పకుండా కావాలి</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">🌿</span>Rootstock ఎంపిక</div>
+    <div class="tw"><table>
+      <tr><th>Rootstock</th><th>రకం</th><th>ప్రయోజనం</th><th>జాగ్రత్త</th></tr>
+      <tr><td>Cucurbita maxima × C. moschata</td><td>Interspecific hybrid squash</td><td>Fusarium wilt resistance, vigorous roots</td><td>TSS కొంచెం తగ్గవచ్చు</td></tr>
+      <tr><td>Cucurbita moschata</td><td>Pumpkin</td><td>Good compatibility, disease resistance</td><td>Later maturity</td></tr>
+      <tr><td>Fusarium-resistant Cucumis melo</td><td>Same species</td><td>Better fruit quality, TSS intact</td><td>Less vigorous roots</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card gd">
+    <div class="ct"><span class="ci">✂️</span>One-Cotyledon Grafting — అత్యంత సాధారణ పద్ధతి</div>
+    <div class="graft-step">
+      <div class="graft-num">1</div>
+      <div class="graft-body"><h4>Rootstock సిద్ధం చేయడం (Day 7 after germination)</h4><p>Rootstock విత్తనాలు 7 రోజులు ముందు నాటండి. Scion (muskmelon) కంటే rootstock పెద్ద hypocotyl కావాలి.</p></div>
+    </div>
+    <div class="graft-step">
+      <div class="graft-num">2</div>
+      <div class="graft-body"><h4>Rootstock కత్తిరించడం</h4><p>Rootstock stem ని 60° angle లో ఒక cotyledon వదిలి కత్తిరించండి. Meristem tissue పూర్తిగా తొలగించండి — లేకపోతే rootstock మళ్ళీ grow అవుతుంది.</p></div>
+    </div>
+    <div class="graft-step">
+      <div class="graft-num">3</div>
+      <div class="graft-body"><h4>Scion (Muskmelon) కత్తిరించడం</h4><p>Scion (Muskmelon seedling) hypocotyl ని 60° angle లో cotyledons కింద కత్తిరించండి. Rootstock angle తో match అవ్వాలి.</p></div>
+    </div>
+    <div class="graft-step">
+      <div class="graft-num">4</div>
+      <div class="graft-body"><h4>Joining & Clipping</h4><p>రెండు cut stems ని కలపండి — vascular tissue align అవ్వాలి. Grafting clip తో secure చేయండి.</p></div>
+    </div>
+    <div class="graft-step">
+      <div class="graft-num">5</div>
+      <div class="graft-body"><h4>Healing Chamber (అత్యంత ముఖ్యం!)</h4><p>72 గంటలు healing chamber లో ఉంచండి: 25–28°C, 90–95% humidity, dark conditions. నేరుగా గాలి తగలకూడదు. తర్వాత gradually open చేయండి.</p></div>
+    </div>
+    <div class="graft-step">
+      <div class="graft-num">6</div>
+      <div class="graft-body"><h4>Hardening & Transplanting</h4><p>Healing chamber నుండి తీసి 7–10 రోజులు hardening చేయండి. Clip తొలగించండి. Main field లో transplant చేయండి.</p></div>
+    </div>
+    <div class="al ok" style="margin-top:10px"><span class="ali">✅</span><span>Graft success rate 80–90% aim చేయండి. Failed grafts (wilted, yellow scion) వెంటనే తొలగించండి.</span></div>
+  </div>
+</section>
+
+<!-- S15: POLLINATOR MANAGEMENT -->
+<section class="sec" id="s15">
+  <div class="sh"><span class="si">🐝</span><h2>Pollinator Management</h2><p>పరాగసంపర్కం నిర్వహణ — Bee Management & Hand Pollination</p></div>
+  <div class="al warn"><span class="ali">🐝</span><span>Muskmelon దిగుబడిలో 80% pollination పై ఆధారపడి ఉంది. తేనెటీగలు చాలా ముఖ్యం!</span></div>
+
+  <div class="bee-grid">
+    <div class="bee-card">
+      <h4>🌸 మగ పూ vs ఆడ పూ తేడా</h4>
+      <p><strong>మగ పూ:</strong> సన్నటి తొడిమ, కేంద్రంలో పుప్పొడి. ముందు వస్తుంది (Day 30–35).<br><strong>ఆడ పూ:</strong> మొదట్లోనే చిన్న గుండ్రటి అండాశయం (mini fruit) కనిపిస్తుంది. తర్వాత వస్తుంది (Day 37–45).</p>
+    </div>
+    <div class="bee-card">
+      <h4>⏰ సరైన సమయం</h4>
+      <p>పరాగసంపర్కం: తెల్లవారు <strong>6 AM – 9 AM</strong> మాత్రమే effective. పూలు తెరుచుకోవడం ఉదయమే. అనంతరం stigma dry అవుతుంది.</p>
+    </div>
+    <div class="bee-card">
+      <h4>🐝 Honey Bee Box Management</h4>
+      <p>ఎకరాకు <strong>2–4 Honey bee boxes</strong> సిఫారసు. Flowering మొదలైన వెంటనే pollen pots దగ్గర పెట్టండి. Bee boxes ని morning shade లో ఉంచండి.</p>
+    </div>
+    <div class="bee-card">
+      <h4>🌼 Pollinator Attraction</h4>
+      <p>Marigold + Sunflower పొలం అంచులలో నాటండి. Pesticide sprays ఉదయం 10 తర్వాతే. Wild bees కోసం undisturbed areas వదలండి.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">✋</span>చేతి పరాగసంపర్కం — Step-by-Step</div>
+    <div class="sc"><div class="sn">1</div><div class="sc-body"><h4>తెల్లవారుజామున 6–8 AM</h4><p>Freshly opened male flowers తీసుకోండి. Petals తొలగించి bare anther expose చేయండి.</p></div></div>
+    <div class="sc"><div class="sn">2</div><div class="sc-body"><h4>ఆడ పూ గుర్తించడం</h4><p>ఆడ పూని గుర్తించండి — తొడిమ మొదలు వద్ద చిన్న గుండ్రటి అండాశయం కనిపిస్తుంది.</p></div></div>
+    <div class="sc"><div class="sn">3</div><div class="sc-body"><h4>పుప్పొడి transfer</h4><p>మగ flower anther ని ఆడ పూ sticky stigma పై gently రుద్దండి. Pollen transfer అవ్వాలి.</p></div></div>
+    <div class="sc"><div class="sn">4</div><div class="sc-body"><h4>Multiple pollination</h4><p>ఒక మగ పూతో 3–4 ఆడ పూలకు పరాగసంపర్కం చేయవచ్చు. తాజా pollen మంచిది.</p></div></div>
+    <div class="al ok" style="margin-top:10px"><span class="ali">✅</span><span>Successful pollination గుర్తు: 3–4 రోజుల తర్వాత అండాశయం పెద్దది అవుతుంది. Failure అయితే అండాశయం పసుపు అయ్యి రాలిపోతుంది.</span></div>
+  </div>
+
+  <div class="card rd">
+    <div class="ct"><span class="ci">🚫</span>Pollinators ని damage చేసే అంశాలు</div>
+    <div class="tw"><table>
+      <tr><th>సమస్య</th><th>ప్రభావం</th><th>నివారణ</th></tr>
+      <tr><td>Insecticide sprays (6–10 AM)</td><td>తేనెటీగలు చనిపోతాయి</td><td>10 AM తర్వాత spray చేయండి</td></tr>
+      <tr><td>Excessive heat > 38°C</td><td>Pollen viability తగ్గుతుంది</td><td>Shade net, morning irrigation</td></tr>
+      <tr><td>Heavy rains</td><td>Pollen wash away అవుతుంది</td><td>వర్షం తర్వాత hand pollination</td></tr>
+      <tr><td>High humidity</td><td>Pollen germination తగ్గుతుంది</td><td>Proper spacing, air circulation</td></tr>
+      <tr><td>Boric acid / heavy fungicides</td><td>Bee mortality</td><td>Bee-safe fungicides వాడండి</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- S16: CROP ROTATION -->
+<section class="sec" id="s16">
+  <div class="sh"><span class="si">🔄</span><h2>Crop Rotation Plan</h2><p>పంట మార్పు — నేల ఆరోగ్యం & వ్యాధి నివారణ</p></div>
+  <div class="al info"><span class="ali">🔬</span><span>Crop rotation వల్ల Fusarium wilt తగ్గుతుంది, soil health మెరుగవుతుంది, pest cycle break అవుతుంది.</span></div>
+
+  <div class="card gn">
+    <div class="ct"><span class="ci">📅</span>AP కు సిఫారసు Crop Rotation — 3 సంవత్సరాల ప్లాన్</div>
+    <div class="tw"><table class="rotation-table">
+      <tr><th>సంవత్సరం</th><th>Season</th><th>పంట</th><th>ప్రయోజనం</th></tr>
+      <tr><td>సంవత్సరం 1</td><td>Rabi (Oct–Jan)</td><td>🍈 Muskmelon</td><td>Target crop</td></tr>
+      <tr><td>సంవత్సరం 1</td><td>Zaid (Feb–May)</td><td>🌱 Green Manure (Dhaincha/Sun hemp)</td><td>Nitrogen fixation, soil organic matter</td></tr>
+      <tr><td>సంవత్సరం 1</td><td>Kharif (Jun–Sep)</td><td>🌽 Maize లేదా Jowar</td><td>Cucurbit pathogens break</td></tr>
+      <tr><td>సంవత్సరం 2</td><td>Rabi</td><td>🫛 Chickpea లేదా Groundnut</td><td>N fixation, completely different family</td></tr>
+      <tr><td>సంవత్సరం 2</td><td>Zaid</td><td>🍅 Tomato లేదా Chilli</td><td>Non-cucurbit — Fusarium break</td></tr>
+      <tr><td>సంవత్సరం 2</td><td>Kharif</td><td>🌾 Paddy లేదా Cotton</td><td>Completely different crop family</td></tr>
+      <tr><td>సంవత్సరం 3</td><td>Rabi</td><td>🍈 Muskmelon (మళ్ళీ)</td><td>నేల recover అయింది, వ్యాధులు తగ్గాయి</td></tr>
+    </table></div>
+    <div class="al ok" style="margin-top:10px"><span class="ali">✅</span><span>Fusarium wilt రాకుండా ఉండాలంటే Cucurbits ఒకే పొలంలో వరుసగా 3–4 సంవత్సరాలు వేయకండి.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span class="ci">🌿</span>Crop Rotation Benefits — వివరంగా</div>
+    <div class="g2">
+      <div>
+        <div class="wk"><span class="dot dg"></span><span><strong>Fusarium wilt:</strong> 3 సంవత్సరాల rotation తర్వాత soil inoculum 70–80% తగ్గుతుంది</span></div>
+        <div class="wk"><span class="dot dg"></span><span><strong>Nematodes:</strong> Non-host crops వేయడం వల్ల nematode population తగ్గుతుంది</span></div>
+        <div class="wk"><span class="dot dg"></span><span><strong>Soil organic matter:</strong> Green manure + Legumes వేయడం వల్ల పెరుగుతుంది</span></div>
+        <div class="wk"><span class="dot dg"></span><span><strong>Weed management:</strong> Different crops వేయడం వల్ల weed spectrum మారుతుంది</span></div>
+      </div>
+      <div>
+        <div class="wk"><span class="dot do"></span><span><strong>Nitrogen:</strong> Legumes తర్వాత muskmelon వేస్తే N తక్కువ వాడవచ్చు</span></div>
+        <div class="wk"><span class="dot do"></span><span><strong>Pest cycle:</strong> Red pumpkin beetle, aphids population cycle break అవుతుంది</span></div>
+        <div class="wk"><span class="dot do"></span><span><strong>Soil structure:</strong> Different root systems వల్ల soil porosity మెరుగవుతుంది</span></div>
+        <div class="wk"><span class="dot do"></span><span><strong>Economics:</strong> Risk diversification — ఒక పంట fail అయినా మరొకటి ఉంటుంది</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card bl">
+    <div class="ct"><span class="ci">❌</span>మస్క్‌మెలన్ తర్వాత వేయకూడని పంటలు</div>
+    <div class="tw"><table>
+      <tr><th>వేయకూడని పంట</th><th>కారణం</th></tr>
+      <tr><td>Watermelon</td><td>Fusarium oxysporum ఒకే pathogen వస్తుంది</td></tr>
+      <tr><td>Cucumber</td><td>Same viruses, same pests, Powdery mildew</td></tr>
+      <tr><td>Pumpkin, Gourd</td><td>Same cucurbit family — disease buildup</td></tr>
+      <tr><td>Any Cucurbit</td><td>3–4 సంవత్సరాలు ఒకే family వేయకండి</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card gd">
+    <div class="ct"><span class="ci">✅</span>మస్క్‌మెలన్ తర్వాత వేయదగిన పంటలు</div>
+    <div class="chips" style="margin:8px 0">
+      <span class="chip cgn">🌽 Maize / Jowar</span>
+      <span class="chip cgn">🫛 Groundnut</span>
+      <span class="chip cgn">🫘 Chickpea / Pigeon pea</span>
+      <span class="chip cgn">🌱 Dhaincha (Green manure)</span>
+      <span class="chip cgn">🧅 Onion</span>
+      <span class="chip cgn">🌿 Coriander / Fenugreek</span>
+      <span class="chip cgn">🌾 Paddy (నీళ్ళు అనుకూలంగా ఉంటే)</span>
+      <span class="chip cgn">🍅 Tomato / Chilli (different family)</span>
+    </div>
+    <div class="hb"><h4>💡 Best rotation for AP:</h4><p>Muskmelon (Rabi) → Green Manure crop (Summer) → Groundnut/Maize (Kharif) → Muskmelon (next Rabi) — ఈ pattern చాలా effective!</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <strong>🍈 మస్క్‌మెలన్ సాగు గైడ్ v2 — Enhanced Edition</strong><br>
+  Sources: ANGRAU, BigHaat, Khethari, ResearchGate, ICAR, University of Florida EDIS, PMC journals, Cornell Vegetables, Purdue Agriculture<br>
+  Images: Wikimedia Commons (CC licensed) | Fact-checked agricultural guidance for Andhra Pradesh farmers<br>
+  <span style="color:rgba(255,255,255,.4)">Note: Image loading depends on internet connection. If images don't load, illustrated descriptions provided.</span>
+</footer>
+
+<script>
+function showSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx=parseInt(id.replace('s',''));
+  document.querySelectorAll('.tb')[idx].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleP(header){
+  const body=header.nextElementSibling;
+  const btn=header.querySelector('.cb');
+  body.classList.toggle('open');
+  btn.classList.toggle('rot');
+}
+</script>
+</body>
+</html>
